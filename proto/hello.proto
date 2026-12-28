@@ -1,0 +1,15 @@
+// The contract shared by client and server.
+// After changing this file, regenerate the types in src/generated.
+syntax="proto3";
+package hello;
+
+// A service is a group of functions that can be called remotely.
+service Greeter {
+    // Takes one HelloRequest and returns one HelloResponse (a "unary" call).
+    rpc SayHello (HelloRequest) returns  (HelloResponse);
+}
+
+// The numbers are field IDs, not values. They identify each field in the
+// binary message, so don't change them once clients are using them.
+message HelloRequest {string name = 1; int32 age = 2;}
+message HelloResponse {string message = 1;}
